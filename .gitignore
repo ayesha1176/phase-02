@@ -1,0 +1,97 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Production builds
+/dist
+/build
+/out
+
+# Environment variables
+.env*
+!.env.example
+
+# Testing
+coverage/
+.nyc_output
+jest/
+cypress/screenshots/
+cypress/videos/
+
+# Logs
+*.log
+npm-cache/
+.npm
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+Icon?
+VolumeIcon.icns
+
+# Editor settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/*
+*.swp
+*.swo
+*~
+
+# Node-specific
+.cache/
+.sanity/
+.next/
+.nuxt/
+.vuepress/dist
+.output.js
+.copify
+
+# Backend
+backend/__pycache__/
+backend/*.pyc
+backend/*.pyo
+backend/*.pyd
+backend/Pipfile.lock
+backend/venv/
+backend/ENV/
+
+# Universal ignores
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+lib-cov
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# TypeScript
+*.tsbuildinfo
+*.jspm-genesis.ts
+dist/
+tmp/
+temp/

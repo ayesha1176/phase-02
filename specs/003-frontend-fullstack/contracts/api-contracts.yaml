@@ -1,0 +1,414 @@
+# API Contracts: Frontend & Full-Stack Integration
+
+## Overview
+This document defines the API contracts for the frontend-backend integration, derived from the functional requirements in the feature specification. These contracts follow REST conventions and define the endpoints needed for the frontend application.
+
+## Authentication Endpoints
+
+### POST /api/auth/login
+Authenticate user and create session
+
+**Request**:
+```json
+{
+  "email": "user@example.com",
+  "password": "string"
+}
+```
+
+**Response (Success)**:
+```json
+{
+  "data": {
+    "userId": "string",
+    "token": "string",
+    "expiresAt": "timestamp",
+    "permissions": ["string"]
+  },
+  "success": true,
+  "message": "Login successful",
+  "requestId": "string"
+}
+```
+
+**Response (Error)**:
+```json
+{
+  "data": null,
+  "success": false,
+  "message": "Invalid credentials",
+  "error": {
+    "code": "AUTH_ERROR",
+    "details": "Authentication failed"
+  },
+  "requestId": "string"
+}
+```
+
+**Response Codes**:
+- 200: Success
+- 401: Invalid credentials
+- 400: Invalid request format
+
+### POST /api/auth/logout
+End current session
+
+**Headers**:
+```
+Authorization: Bearer {token}
+```
+
+**Response (Success)**:
+```json
+{
+  "data": null,
+  "success": true,
+  "message": "Logout successful",
+  "requestId": "string"
+}
+```
+
+### POST /api/auth/refresh
+Refresh authentication token
+
+**Request**:
+```json
+{
+  "refreshToken": "string"
+}
+```
+
+**Response**:
+```json
+{
+  "data": {
+    "token": "string",
+    "expiresAt": "timestamp"
+  },
+  "success": true,
+  "message": "Token refreshed",
+  "requestId": "string"
+}
+```
+
+## User Dashboard Endpoints
+
+### GET /api/dashboard
+Retrieve user-specific dashboard data
+
+**Headers**:
+```
+Authorization: Bearer {token}
+```
+
+**Response (Success)**:
+```json
+{
+  "data": {
+    "userProfile": {
+      "id": "string",
+      "name": "string",
+      "email": "string",
+      "preferences": {}
+    },
+    "dashboardData": {}
+  },
+  "success": true,
+  "message": "Dashboard data retrieved",
+  "requestId": "string"
+}
+```
+
+**Query Parameters**:
+- `includeStats`: boolean (optional) - Include statistical data
+
+## CRUD Operation Endpoints
+
+### GET /api/resources
+Retrieve collection of resources
+
+**Headers**:
+```
+Authorization: Bearer {token}
+```
+
+**Query Parameters**:
+- `page`: number (optional) - Pagination page
+- `limit`: number (optional) - Items per page
+- `sort`: string (optional) - Sort field
+- `filter`: string (optional) - Filter criteria
+
+**Response**:
+```json
+{
+  "data": {
+    "items": [...],
+    "pagination": {
+      "currentPage": number,
+      "totalPages": number,
+      "totalCount": number
+    }
+  },
+  "success": true,
+  "message": "Resources retrieved",
+  "requestId": "string"
+}
+```
+
+### POST /api/resources
+Create new resource
+
+**Headers**:
+```
+Authorization: Bearer {token}
+Content-Type: application/json
+```
+
+**Request**:
+```json
+{
+  "resourceData": {}
+}
+```
+
+**Response**:
+```json
+{
+  "data": {
+    "id": "string",
+    "createdResource": {}
+  },
+  "success": true,
+  "message": "Resource created successfully",
+  "requestId": "string"
+}
+```
+
+### GET /api/resources/{id}
+Retrieve specific resource
+
+**Headers**:
+```
+Authorization: Bearer {token}
+```
+
+**Response**:
+```json
+{
+  "data": {
+    "resource": {}
+  },
+  "success": true,
+  "message": "Resource retrieved",
+  "requestId": "string"
+}
+```
+
+### PUT /api/resources/{id}
+Update specific resource
+
+**Headers**:
+```
+Authorization: Bearer {token}
+Content-Type: application/json
+```
+
+**Request**:
+```json
+{
+  "resourceData": {}
+}
+```
+
+**Response**:
+```json
+{
+  "data": {
+    "updatedResource": {}
+  },
+  "success": true,
+  "message": "Resource updated successfully",
+  "requestId": "string"
+}
+```
+
+### DELETE /api/resources/{id}
+Delete specific resource
+
+**Headers**:
+```
+Authorization: Bearer {token}
+```
+
+**Response**:
+```json
+{
+  "data": {
+    "deletedId": "string"
+  },
+  "success": true,
+  "message": "Resource deleted successfully",
+  "requestId": "string"
+}
+```
+
+## Real-Time Data Endpoints
+
+### WebSocket /ws/updates
+Real-time data updates channel
+
+**Message Format**:
+```json
+{
+  "type": "data_update",
+  "payload": {},
+  "timestamp": "timestamp",
+  "requestId": "string"
+}
+```
+
+**Authentication**:
+- Connect with `Authorization: Bearer {token}` header
+- Server validates token before accepting connection
+
+## Theme Preferences Endpoints
+
+### GET /api/user/preferences
+Get user preferences including theme
+
+**Headers**:
+```
+Authorization: Bearer {token}
+```
+
+**Response**:
+```json
+{
+  "data": {
+    "preferences": {
+      "theme": "light|dark",
+      "notifications": true,
+      "language": "en"
+    }
+  },
+  "success": true,
+  "message": "Preferences retrieved",
+  "requestId": "string"
+}
+```
+
+### PUT /api/user/preferences
+Update user preferences
+
+**Headers**:
+```
+Authorization: Bearer {token}
+Content-Type: application/json
+```
+
+**Request**:
+```json
+{
+  "preferences": {
+    "theme": "light|dark",
+    "notifications": true,
+    "language": "en"
+  }
+}
+```
+
+**Response**:
+```json
+{
+  "data": {
+    "preferences": {
+      "theme": "light|dark",
+      "notifications": true,
+      "language": "en"
+    }
+  },
+  "success": true,
+  "message": "Preferences updated",
+  "requestId": "string"
+}
+```
+
+## Common Error Responses
+
+### 401 Unauthorized
+```json
+{
+  "data": null,
+  "success": false,
+  "message": "Authentication required",
+  "error": {
+    "code": "UNAUTHORIZED",
+    "details": "Valid authentication token required"
+  },
+  "requestId": "string"
+}
+```
+
+### 403 Forbidden
+```json
+{
+  "data": null,
+  "success": false,
+  "message": "Access denied",
+  "error": {
+    "code": "FORBIDDEN",
+    "details": "Insufficient permissions"
+  },
+  "requestId": "string"
+}
+```
+
+### 404 Not Found
+```json
+{
+  "data": null,
+  "success": false,
+  "message": "Resource not found",
+  "error": {
+    "code": "NOT_FOUND",
+    "details": "Requested resource does not exist"
+  },
+  "requestId": "string"
+}
+```
+
+### 422 Validation Error
+```json
+{
+  "data": null,
+  "success": false,
+  "message": "Validation failed",
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "details": "One or more fields are invalid",
+    "fields": {
+      "fieldName": ["error message"]
+    }
+  },
+  "requestId": "string"
+}
+```
+
+### 500 Internal Server Error
+```json
+{
+  "data": null,
+  "success": false,
+  "message": "Internal server error",
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "details": "An unexpected error occurred"
+  },
+  "requestId": "string"
+}
+```
+
+## Client-Side Caching Headers
+- Cache-Control: max-age=300 (5 minutes) for GET requests
+- ETag headers for cache validation
+- Conditional requests using If-None-Match for cache validation
